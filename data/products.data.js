@@ -10,15 +10,15 @@ export const products = [
         rating: 4.5,
         description:
             "Discover the rich flavor and carefully crafted character of this smooth and balanced coffee.",
-            
-            variants: [
-                { size: "250g", type: "whole-bean", price: 19 },
-                { size: "500g", type: "whole-bean", price: 27 },
-                { size: "1kg", type: "whole-bean", price: 40 },
-                { size: "250g", type: "ground", price: 20 },
-                { size: "500g", type: "ground", price: 29 },
-                { size: "1kg", type: "ground", price: 43 },
-            ],
+
+        variants: [
+            { size: "250g", type: "whole-bean", price: 19 },
+            { size: "500g", type: "whole-bean", price: 27 },
+            { size: "1kg", type: "whole-bean", price: 40 },
+            { size: "250g", type: "ground", price: 20 },
+            { size: "500g", type: "ground", price: 29 },
+            { size: "1kg", type: "ground", price: 43 },
+        ],
 
         reviews: [
             {

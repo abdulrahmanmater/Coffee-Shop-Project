@@ -7,7 +7,7 @@
 .journal-page .journal-header {
   background:
     linear-gradient(var(--coffee-bg-transparent), var(--coffee-bg-transparent)),
-    url("../images/journal/pour-over.jpg") center / cover;
+    url("../images/jornal/jor1.jpg") center / cover;
 
   color: var(--coffee-text);
 

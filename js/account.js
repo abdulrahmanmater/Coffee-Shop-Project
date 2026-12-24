@@ -16,7 +16,8 @@ import {
 
 import {
     applyLanguage,
-    normalizeLanguage
+    normalizeLanguage,
+    t
 } from "./i18n.js";
 
 // Get Current User
@@ -114,6 +115,13 @@ function initializeAccount(user) {
         user.avatar;
 
 
+    function getCurrentLanguage() {
+        return normalizeLanguage(
+            document.documentElement.lang
+        );
+    }
+
+
     // Populate Account Data
 
     nameInput.value =
@@ -172,7 +180,10 @@ function initializeAccount(user) {
                 )
             ) {
                 showMessage(
-                    "Please select a valid image.",
+                    t(
+                        "account.avatarInvalid",
+                        getCurrentLanguage()
+                    ),
                     "error"
                 );
 
@@ -189,7 +200,10 @@ function initializeAccount(user) {
                 maxFileSize
             ) {
                 showMessage(
-                    "Image size must be 2 MB or less.",
+                    t(
+                        "account.avatarTooLarge",
+                        getCurrentLanguage()
+                    ),
                     "error"
                 );
 
@@ -214,7 +228,10 @@ function initializeAccount(user) {
 
             reader.onerror = () => {
                 showMessage(
-                    "Unable to read the selected image.",
+                    t(
+                        "account.avatarReadError",
+                        getCurrentLanguage()
+                    ),
                     "error"
                 );
             };
@@ -282,7 +299,10 @@ function initializeAccount(user) {
 
             if (!name) {
                 showNameError(
-                    "Please enter your full name."
+                    t(
+                        "validation.nameRequired",
+                        getCurrentLanguage()
+                    )
                 );
 
                 return;
@@ -290,7 +310,10 @@ function initializeAccount(user) {
 
             if (name.length < 2) {
                 showNameError(
-                    "Your name must be at least 2 characters."
+                    t(
+                        "validation.nameTooShort",
+                        getCurrentLanguage()
+                    )
                 );
 
                 return;
@@ -322,7 +345,10 @@ function initializeAccount(user) {
                     });
 
                 showMessage(
-                    "Your account has been updated successfully.",
+                    t(
+                        "account.accountUpdated",
+                        getCurrentLanguage()
+                    ),
                     "success"
                 );
 
@@ -341,7 +367,10 @@ function initializeAccount(user) {
                 console.error(error);
 
                 showMessage(
-                    "Unable to save your changes. Please try again.",
+                    t(
+                        "account.saveError",
+                        getCurrentLanguage()
+                    ),
                     "error"
                 );
             } finally {
@@ -477,9 +506,12 @@ function initializeAccount(user) {
             !isLoading
         );
 
+        const language =
+            getCurrentLanguage();
+
         saveButtonText.textContent =
             isLoading
-                ? "Saving..."
-                : "Save Changes";
+                ? t("common.saving", language)
+                : t("common.saveChanges", language);
     }
 }

@@ -1,6 +1,22 @@
 // Cart Page
 
-const CART_STORAGE_KEY = "coffee-shop-cart";
+import {
+  t,
+  normalizeLanguage
+} from "./i18n.js";
+
+import {
+  CART_STORAGE_KEY,
+  MAX_QUANTITY,
+  getCart,
+  saveCart
+} from "./cart-storage.js";
+
+const VALID_COUPONS = [
+  "mai20",
+  "jack20",
+  "sale20"
+];
 
 const cartItemsContainer = document.querySelector("#cartItems");
 
@@ -15,28 +31,12 @@ const applyCouponBtn = document.querySelector("#applyCouponBtn");
 
 const COUPON_STORAGE_KEY = "coffee-shop-coupon";
 
-// Get Cart
+// Get Current Language
 
-function getCart() {
-  const storedCart = localStorage.getItem(CART_STORAGE_KEY);
-
-  if (!storedCart) {
-    return [];
-  }
-
-  try {
-    const cart = JSON.parse(storedCart);
-
-    return Array.isArray(cart) ? cart : [];
-  } catch {
-    return [];
-  }
-}
-
-// mj20 Cart
-
-function mj20Cart(cart) {
-  localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+function getCurrentLanguage() {
+  return normalizeLanguage(
+    document.documentElement.lang
+  );
 }
 
 // Format Price
@@ -79,7 +79,7 @@ function removeCartItem(productId, size, type) {
       ),
   );
 
-  mj20Cart(updatedCart);
+  saveCart(updatedCart);
 
   renderCart();
 }
@@ -102,7 +102,7 @@ function updateCartQuantity(productId, size, type, quantity) {
 
   const newQuantity = Number(quantity);
 
-  if (!Number.isInteger(newQuantity) || newQuantity < 1) {
+  if (!Number.isInteger(newQuantity) || newQuantity < 1 || newQuantity > MAX_QUANTITY) {
     renderCart();
     return;
   }
@@ -111,7 +111,7 @@ function updateCartQuantity(productId, size, type, quantity) {
 
   item.totalPrice = item.unitPrice * item.quantity;
 
-  mj20Cart(cart);
+  saveCart(cart);
 
   renderCart();
 }
@@ -198,6 +198,8 @@ function createCartRow(item) {
 // Render Empty Cart
 
 function renderEmptyCart() {
+  const language = getCurrentLanguage();
+
   cartItemsContainer.innerHTML = `
         <tr>
             <td
@@ -205,19 +207,15 @@ function renderEmptyCart() {
                 class="text-center py-5"
             >
                 <div class="cart-empty-state">
-                    <p
-                        class="cart-empty-text"
-                        data-i18n="cart.emptyCart"
-                    >
-                        Your cart is empty.
+                    <p class="cart-empty-text">
+                        ${escapeHTML(t("cart.emptyCart", language))}
                     </p>
 
                     <a
                         href="shop.html"
                         class="checkout-btn"
-                        data-i18n="cart.continueShopping"
                     >
-                        Continue Shopping
+                        ${escapeHTML(t("cart.continueShopping", language))}
                     </a>
                 </div>
             </td>
@@ -235,6 +233,8 @@ function renderCart() {
   const cart = getCart();
 
   if (cart.length === 0) {
+    localStorage.removeItem(COUPON_STORAGE_KEY);
+
     renderEmptyCart();
 
     updateCartTotals([]);
@@ -259,7 +259,7 @@ function updateCartTotals(cart) {
   let discount = 0;
   const appliedCoupon = localStorage.getItem(COUPON_STORAGE_KEY);
   if (
-    (appliedCoupon === "mai20" || appliedCoupon === "jack20") &&
+    VALID_COUPONS.includes(appliedCoupon) &&
     subtotal > 0
   ) {
     discount = subtotal * 0.2;
@@ -320,16 +320,26 @@ function addCartEvents() {
 
   if (applyCouponBtn && couponInput) {
     applyCouponBtn.addEventListener("click", () => {
+      const language = getCurrentLanguage();
+      const cart = getCart();
+
+      if (cart.length === 0) {
+        localStorage.removeItem(COUPON_STORAGE_KEY);
+        updateCartTotals(cart);
+        alert(t("cart.emptyCart", language));
+        return;
+      }
+
       const code = couponInput.value.trim().toLowerCase();
-      if (code === "mai20" || code === "jack20") {
-        localStorage.setItem(COUPON_STORAGE_KEY, "mai20");
-        localStorage.setItem(COUPON_STORAGE_KEY, "jack20");
-        alert("Coupon applied successfully! 20% discount added.");
+
+      if (VALID_COUPONS.includes(code)) {
+        localStorage.setItem(COUPON_STORAGE_KEY, code);
+        alert(t("cart.couponApplied", language));
       } else {
         localStorage.removeItem(COUPON_STORAGE_KEY);
-        alert("Invalid coupon code.");
+        alert(t("cart.invalidCoupon", language));
       }
-      updateCartTotals(getCart());
+      updateCartTotals(cart);
     });
   }
 }
@@ -337,7 +347,10 @@ function addCartEvents() {
 // Listen For Cart Changes From Another Tab
 
 window.addEventListener("storage", (event) => {
-  if (event.key === CART_STORAGE_KEY) {
+  if (
+    event.key === CART_STORAGE_KEY ||
+    event.key === COUPON_STORAGE_KEY
+  ) {
     renderCart();
   }
 });

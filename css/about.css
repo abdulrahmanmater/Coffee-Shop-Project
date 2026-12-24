@@ -284,6 +284,17 @@ html[dir="rtl"] .about-page .philosophy-section .card {
   display: block;
 }
 
+.about-page .team-card-image-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--coffee-surface);
+  color: var(--coffee-primary);
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
 .about-page .team-card-content {
   padding: 25px;
   text-align: center;

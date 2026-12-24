@@ -45,6 +45,11 @@ export function initializeNavbar() {
             "sign-in.html";
 
         accountLink.setAttribute(
+            "data-i18n-aria-label",
+            "common.signIn"
+        );
+
+        accountLink.setAttribute(
             "aria-label",
             t(
                 "common.signIn",
@@ -67,13 +72,22 @@ export function initializeNavbar() {
         "account.html";
 
     accountLink.setAttribute(
+        "data-i18n-aria-label",
+        "common.myAccount"
+    );
+
+    accountLink.setAttribute(
         "aria-label",
         t(
             "common.myAccount",
             currentLanguage
         )
     );
-    const firstName = currentUser.name.trim().split(/\s+/)[0];
+    const firstName =
+        (currentUser.name || "")
+            .trim()
+            .split(/\s+/)[0];
+
     accountText.textContent =
-        firstName
+        firstName || t("common.myAccount", currentLanguage);
 }

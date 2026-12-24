@@ -3,19 +3,55 @@ import { teamMembers } from "../data/team.data.js";
 const teamContainer =
     document.getElementById("teamContainer");
 
+function getInitials(name) {
+    return String(name)
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map((part) => part.charAt(0).toUpperCase())
+        .join("");
+}
+
+function createTeamImageFallback(member) {
+    const fallback =
+        document.createElement("div");
+
+    fallback.className =
+        "team-card-image team-card-image-fallback";
+
+    fallback.textContent =
+        getInitials(member.name);
+
+    fallback.setAttribute("role", "img");
+    fallback.setAttribute(
+        "aria-label",
+        member.name
+    );
+
+    return fallback;
+}
+
 function createTeamCard(member, columnClass) {
     const column =
         document.createElement("div");
 
     column.className = columnClass;
 
-    column.innerHTML = `
-        <article class="team-card">
+    const imageMarkup =
+        typeof member.image === "string" &&
+        member.image
+            ? `
             <img
                 src="${member.image}"
                 alt="${member.name}"
                 class="team-card-image"
             />
+            `
+            : "";
+
+    column.innerHTML = `
+        <article class="team-card">
+            ${imageMarkup}
 
             <div class="team-card-content">
                 <p class="team-card-title">
@@ -28,6 +64,26 @@ function createTeamCard(member, columnClass) {
             </div>
         </article>
     `;
+
+    const article = column.querySelector(".team-card");
+    const image = column.querySelector(".team-card-image");
+
+    if (image) {
+        image.addEventListener(
+            "error",
+            () => {
+                image.replaceWith(
+                    createTeamImageFallback(member)
+                );
+            },
+            { once: true }
+        );
+    } else if (article) {
+        article.insertBefore(
+            createTeamImageFallback(member),
+            article.firstChild
+        );
+    }
 
     return column;
 }

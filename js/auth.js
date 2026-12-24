@@ -43,9 +43,20 @@ export function getUsers() {
             []
         );
 
-    return Array.isArray(users)
-        ? users
-        : [];
+    if (!Array.isArray(users)) {
+        return [];
+    }
+
+    return users.filter(
+        user =>
+            user !== null &&
+            typeof user === "object" &&
+            typeof user.email === "string" &&
+            typeof user.name === "string" &&
+            typeof user.password === "string" &&
+            user.id !== undefined &&
+            user.id !== null
+    );
 }
 
 function saveUsers(users) {
@@ -113,14 +124,21 @@ function generateUserId() {
 }
 
 function normalizeEmail(email) {
-    return email
-        .trim()
-        .toLowerCase();
+    return typeof email === "string"
+        ? email.trim().toLowerCase()
+        : "";
 }
 
 function normalizePreferences(
     preferences = {}
 ) {
+    if (
+        !preferences ||
+        typeof preferences !== "object"
+    ) {
+        preferences = {};
+    }
+
     return {
         theme:
             preferences.theme === "light"
@@ -150,6 +168,16 @@ function getSafeUser(user) {
     return {
         ...safeUser,
 
+        name:
+            typeof safeUser.name === "string"
+                ? safeUser.name
+                : "",
+
+        email:
+            typeof safeUser.email === "string"
+                ? safeUser.email
+                : "",
+
         avatar:
             safeUser.avatar ?? null,
 
@@ -169,7 +197,9 @@ export function registerUser({
     password
 }) {
     const trimmedName =
-        name.trim();
+        typeof name === "string"
+            ? name.trim()
+            : "";
 
     const normalizedEmail =
         normalizeEmail(email);
@@ -282,6 +312,12 @@ export function updateCurrentUser(
             user =>
                 user.id === currentUser.id
         );
+
+    if (userIndex === -1) {
+        throw new Error(
+            "NOT_AUTHENTICATED"
+        );
+    }
 
     const updatedUser = {
         ...currentUser,

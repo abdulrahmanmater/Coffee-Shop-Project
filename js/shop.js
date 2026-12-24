@@ -102,7 +102,8 @@ function getCurrentLanguage() {
 
     return normalizeLanguage(
         currentUser?.preferences
-            ?.language
+            ?.language ??
+        document.documentElement.lang
     );
 }
 

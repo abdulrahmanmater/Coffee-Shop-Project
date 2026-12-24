@@ -25,6 +25,7 @@ const translations = {
       bookTable: "Book a Table",
       logout: "Log Out",
       saveChanges: "Save Changes",
+      saving: "Saving...",
       language: "Language",
       appearance: "Appearance",
       dark: "Dark",
@@ -48,33 +49,33 @@ const translations = {
 
       billingDetails: "Billing Details",
 
-      firstName: "First Name *",
+      firstName: "First Name",
 
-      lastName: "Last Name *",
+      lastName: "Last Name",
 
       companyName: "Company Name",
 
       optional: "(optional)",
 
-      countryRegion: "Country / Region *",
+      countryRegion: "Country / Region",
 
       selectCountry: "Select a country / region",
 
-      streetAddress: "Street Address *",
+      streetAddress: "Street Address",
 
       apartment: "Apartment, suite, unit, etc.",
 
-      city: "Town / City *",
+      city: "Town / City",
 
-      state: "State *",
+      state: "State",
 
       selectState: "Select an option...",
 
-      zipCode: "ZIP Code *",
+      zipCode: "ZIP Code",
 
-      phone: "Phone *",
+      phone: "Phone",
 
-      email: "Email Address *",
+      email: "Email Address",
 
       additionalInformation: "Additional Information",
 
@@ -91,6 +92,8 @@ const translations = {
       subtotal: "Subtotal",
 
       shipping: "Shipping",
+
+      discount: "Discount",
 
       total: "Total",
 
@@ -236,6 +239,12 @@ const translations = {
       accountUpdated: "Your account has been updated successfully.",
 
       saveError: "Unable to save your changes. Please try again.",
+
+      avatarInvalid: "Please select a valid image.",
+
+      avatarTooLarge: "Image size must be 2 MB or less.",
+
+      avatarReadError: "Unable to read the selected image.",
     },
     locations: {
       title: "Our Locations",
@@ -773,7 +782,9 @@ const translations = {
 
     about: {
       teamTitle: "The Coffee Coders",
-      steamDescription: "",
+      teamDescription:
+        "The people behind every exceptional coffee experience.",
+      storyImageAlt: "Our sustainability commitment",
       heroSubtitle: "Because we love coffee",
       heroTitle: "Flavors from Around the World",
       heroDescription:
@@ -860,10 +871,13 @@ const translations = {
       applyCoupon: "Apply Coupon",
       updateCart: "Update Cart",
       cartTotals: "Cart Totals",
+      discount: "Discount",
       total: "Total",
       proceedToCheckout: "Proceed to Checkout",
       emptyCart: "Your cart is empty.",
       continueShopping: "Continue Shopping",
+      couponApplied: "Coupon applied successfully! 20% discount added.",
+      invalidCoupon: "Invalid coupon code.",
     },
 
     contact: {
@@ -952,6 +966,7 @@ const translations = {
       bookTable: "احجز طاولة",
       logout: "تسجيل الخروج",
       saveChanges: "حفظ التغييرات",
+      saving: "جاري الحفظ...",
       language: "اللغة",
       appearance: "المظهر",
       dark: "داكن",
@@ -1141,33 +1156,33 @@ const translations = {
 
       billingDetails: "تفاصيل الفاتورة",
 
-      firstName: "الاسم الأول *",
+      firstName: "الاسم الأول",
 
-      lastName: "اسم العائلة *",
+      lastName: "اسم العائلة",
 
       companyName: "اسم الشركة",
 
       optional: "(اختياري)",
 
-      countryRegion: "الدولة / المنطقة *",
+      countryRegion: "الدولة / المنطقة",
 
       selectCountry: "اختر الدولة / المنطقة",
 
-      streetAddress: "عنوان الشارع *",
+      streetAddress: "عنوان الشارع",
 
       apartment: "الشقة، الجناح، الوحدة، إلخ.",
 
-      city: "المدينة *",
+      city: "المدينة",
 
-      state: "المحافظة / الولاية *",
+      state: "المحافظة / الولاية",
 
       selectState: "اختر خيارًا...",
 
-      zipCode: "الرمز البريدي *",
+      zipCode: "الرمز البريدي",
 
-      phone: "رقم الهاتف *",
+      phone: "رقم الهاتف",
 
-      email: "البريد الإلكتروني *",
+      email: "البريد الإلكتروني",
 
       additionalInformation: "معلومات إضافية",
 
@@ -1184,6 +1199,8 @@ const translations = {
       subtotal: "الإجمالي الفرعي",
 
       shipping: "الشحن",
+
+      discount: "الخصم",
 
       total: "الإجمالي",
 
@@ -1244,6 +1261,12 @@ const translations = {
       accountUpdated: "تم تحديث حسابك بنجاح.",
 
       saveError: "تعذر حفظ التغييرات. حاول مرة أخرى.",
+
+      avatarInvalid: "من فضلك اختر صورة صالحة.",
+
+      avatarTooLarge: "يجب ألا يزيد حجم الصورة عن 2 ميجابايت.",
+
+      avatarReadError: "تعذر قراءة الصورة المختارة.",
     },
 
     locations: {
@@ -1450,10 +1473,13 @@ const translations = {
       applyCoupon: "تطبيق الكود",
       updateCart: "تحديث السلة",
       cartTotals: "إجمالي السلة",
+      discount: "الخصم",
       total: "الإجمالي",
       proceedToCheckout: "المتابعة إلى الدفع",
       emptyCart: "السلة فارغة.",
       continueShopping: "متابعة التسوق",
+      couponApplied: "تم تطبيق الكود بنجاح! تمت إضافة خصم 20%.",
+      invalidCoupon: "كود الخصم غير صالح.",
     },
     product: {
       size: "الحجم",
@@ -1796,7 +1822,9 @@ const translations = {
 
     about: {
       teamTitle: "The Coffee Coders",
-      teamDescription: "",
+      teamDescription:
+        "الأشخاص وراء كل تجربة قهوة استثنائية.",
+      storyImageAlt: "التزامنا بالاستدامة",
       heroSubtitle: "لأننا نحب القهوة",
       heroTitle: "نكهات من جميع أنحاء العالم",
       heroDescription:

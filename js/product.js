@@ -12,6 +12,12 @@ import {
     normalizeLanguage,
 } from "./i18n.js";
 
+import {
+    MAX_QUANTITY,
+    getCart,
+    saveCart,
+} from "./cart-storage.js";
+
 
 const productContainer =
     document.querySelector(
@@ -19,16 +25,11 @@ const productContainer =
     );
 
 
-const CART_STORAGE_KEY =
-    "coffee-shop-cart";
-
 const REVIEWS_STORAGE_KEY =
     "coffee-shop-reviews";
 
 
 const RELATED_PRODUCTS_LIMIT = 5;
-
-const MAX_QUANTITY = 99;
 
 
 let currentProduct = null;
@@ -450,43 +451,6 @@ function initializeDefaultOptions() {
 }
 
 
-// Get Cart
-
-function getCart() {
-    const storedCart =
-        localStorage.getItem(
-            CART_STORAGE_KEY
-        );
-
-    if (!storedCart) {
-        return [];
-    }
-
-    try {
-        const cart =
-            JSON.parse(
-                storedCart
-            );
-
-        return Array.isArray(cart)
-            ? cart
-            : [];
-    } catch {
-        return [];
-    }
-}
-
-
-// Save Cart
-
-function saveCart(cart) {
-    localStorage.setItem(
-        CART_STORAGE_KEY,
-        JSON.stringify(cart)
-    );
-}
-
-
 // Create Cart Item
 
 function createCartItem(
@@ -576,8 +540,15 @@ function addToCart() {
             existingItemIndex
             ];
 
-        existingItem.quantity +=
-            quantity;
+        existingItem.quantity =
+            Math.min(
+                MAX_QUANTITY,
+                existingItem.quantity +
+                quantity
+            );
+
+        existingItem.unitPrice =
+            matchingVariant.price;
 
         existingItem.totalPrice =
             existingItem.unitPrice *
@@ -711,6 +682,39 @@ function getStoredReviews() {
 
 // Get Product Reviews
 
+function isValidReview(review) {
+    if (
+        review === null ||
+        typeof review !== "object"
+    ) {
+        return false;
+    }
+
+    if (
+        typeof review.user !== "string" ||
+        review.user.trim() === ""
+    ) {
+        return false;
+    }
+
+    if (
+        typeof review.comment !== "string" ||
+        review.comment.trim() === ""
+    ) {
+        return false;
+    }
+
+    const rating =
+        Number(review.rating);
+
+    return (
+        Number.isInteger(rating) &&
+        rating >= 1 &&
+        rating <= 5
+    );
+}
+
+
 function getProductReviews(
     product
 ) {
@@ -727,10 +731,7 @@ function getProductReviews(
             productReviews
         )
             ? productReviews.filter(
-                review =>
-                    review &&
-                    typeof review ===
-                    "object"
+                isValidReview
             )
             : [];
 
@@ -739,10 +740,7 @@ function getProductReviews(
             product.reviews
         )
             ? product.reviews.filter(
-                review =>
-                    review &&
-                    typeof review ===
-                    "object"
+                isValidReview
             )
             : [];
 
@@ -1169,7 +1167,7 @@ class="product-reviews"
     const averageRating =
         calculateReviewRating(
             reviews
-        );
+        ) ?? 0;
 
     return `
     <section
@@ -1970,20 +1968,6 @@ function createRelatedProductCard(
             product.category,
             language
         );
-    console.log(
-        "Product Language:",
-        language
-    );
-
-    console.log(
-        "Product Category:",
-        product.category
-    );
-
-    console.log(
-        "Translated Category:",
-        categoryName
-    );
 
     const ratingLabel =
         t(
@@ -1996,12 +1980,7 @@ function createRelatedProductCard(
 
     return `
     <div
-class="
-col - 12
-col - sm - 6
-col - md - 4
-col - lg - 3
-"
+        class="col-12 col-sm-6 col-md-4 col-lg-3"
     >
 
     <a
@@ -2141,28 +2120,10 @@ function renderRelatedProducts(
             product.category,
             language
         );
-    console.log(
-        "Product Language:",
-        language
-    );
-
-    console.log(
-        "Product Category:",
-        product.category
-    );
-
-    console.log(
-        "Translated Category:",
-        categoryName
-    );
 
     return `
     <section
-class="
-related - products
-animate__animated
-animate__fadeInUp
-"
+        class="related-products animate__animated animate__fadeInUp"
     >
 
             <div
@@ -2258,20 +2219,6 @@ function renderProduct(
             product.category,
             language
         );
-    console.log(
-        "Product Language:",
-        language
-    );
-
-    console.log(
-        "Product Category:",
-        product.category
-    );
-
-    console.log(
-        "Translated Category:",
-        categoryName
-    );
 
     const ratingLabel =
         t(
@@ -2478,11 +2425,7 @@ function renderNotFound() {
 
     productContainer.innerHTML = `
     <div
-class="
-product - not - found
-animate__animated
-animate__fadeIn
-"
+        class="product-not-found animate__animated animate__fadeIn"
     >
 
             <h1>

@@ -2,22 +2,50 @@ document.addEventListener("DOMContentLoaded", function () {
     const train = document.getElementById("productTrain");
     const wrapper = document.getElementById("trainWrapper");
 
+    if (!train || !wrapper) {
+        return;
+    }
+
     let isPermanentlyStopped = false;
     let isHovered = false;
     let scrollSpeed = 0.5;
     let animationId;
+    let scrollPosition = 0;
+    let lastDirectionIsRTL = null;
 
     const originalWidth = train.scrollWidth;
 
     train.innerHTML += train.innerHTML + train.innerHTML;
 
-    function startTrain() {
-        if (!isPermanentlyStopped && !isHovered) {
-            wrapper.scrollLeft += scrollSpeed;
+    function isRTL() {
+        return window.getComputedStyle(wrapper).direction === "rtl";
+    }
 
-            if (wrapper.scrollLeft >= originalWidth) {
-                wrapper.scrollLeft = 0;
+    function startTrain() {
+        const directionIsRTL = isRTL();
+
+        if (directionIsRTL !== lastDirectionIsRTL) {
+            lastDirectionIsRTL = directionIsRTL;
+            scrollPosition = 0;
+            wrapper.scrollLeft = 0;
+        }
+
+        if (!isPermanentlyStopped && !isHovered) {
+            if (directionIsRTL) {
+                scrollPosition -= scrollSpeed;
+
+                if (scrollPosition <= -originalWidth) {
+                    scrollPosition = 0;
+                }
+            } else {
+                scrollPosition += scrollSpeed;
+
+                if (scrollPosition >= originalWidth) {
+                    scrollPosition = 0;
+                }
             }
+
+            wrapper.scrollLeft = scrollPosition;
         }
         animationId = requestAnimationFrame(startTrain);
     }

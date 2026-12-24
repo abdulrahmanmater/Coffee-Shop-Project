@@ -15,18 +15,18 @@ export const teamMembers = [
     id: 3,
     name: "Abdullah Mohammed",
     title: "",
-    image: "images/team/abdullah.jpeg",
+    image: null,
   },
   {
     id: 4,
     name: "Mustafa Mohammed",
     title: "",
-    image: "images/team/youssef.jpg",
+    image: null,
   },
   {
     id: 5,
     name: "Mohammed Ali",
     title: "",
-    image: "images/team/youssef.jpg",
+    image: null,
   },
 ];

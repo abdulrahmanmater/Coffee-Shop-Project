@@ -643,17 +643,10 @@ function renderTrending() {
             );
 
         link.href =
-            "#";
+            `article.html?id=${post.id}`;
 
         link.textContent =
             getPostTitle(post);
-
-        link.addEventListener(
-            "click",
-            (event) => {
-                event.preventDefault();
-            }
-        );
 
 
         title.appendChild(

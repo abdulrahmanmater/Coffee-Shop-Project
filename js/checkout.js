@@ -4,11 +4,23 @@ import {
     t,
     normalizeLanguage
 } from "./i18n.js";
-const CART_STORAGE_KEY =
-    "coffee-shop-cart";
+
+import {
+    CART_STORAGE_KEY,
+    getCart
+} from "./cart-storage.js";
+
 const COUPON_STORAGE_KEY = "coffee-shop-coupon";
 
 const SHIPPING_COST = 5;
+
+const VALID_COUPONS = [
+    "mai20",
+    "jack20",
+    "sale20"
+];
+
+let isSubmitting = false;
 const checkoutForm =
     document.getElementById(
         "checkoutForm"
@@ -136,62 +148,6 @@ function getMessage(key) {
     );
 }
 
-function getCart() {
-    const storedCart =
-        localStorage.getItem(
-            CART_STORAGE_KEY
-        );
-    if (!storedCart) {
-        return [];
-    }
-    try {
-        const cart =
-            JSON.parse(
-                storedCart
-            );
-        if (
-            !Array.isArray(
-                cart
-            )
-        ) {
-            return [];
-        }
-        return cart.filter(
-            item =>
-                item &&
-                typeof item ===
-                "object" &&
-                Number.isInteger(
-                    Number(
-                        item.productId
-                    )
-                ) &&
-                typeof item.title ===
-                "string" &&
-                typeof item.image ===
-                "string" &&
-                Number.isInteger(
-                    Number(
-                        item.quantity
-                    )
-                ) &&
-                Number(
-                    item.quantity
-                ) >= 1 &&
-                Number.isFinite(
-                    Number(
-                        item.unitPrice
-                    )
-                ) &&
-                Number(
-                    item.unitPrice
-                ) >= 0
-        );
-    } catch {
-        return [];
-    }
-}
-
 function formatPrice(
     price
 ) {
@@ -253,21 +209,34 @@ function escapeHTML(
 }
 
 function renderEmptyOrder() {
+    const language =
+        getCurrentLanguage();
+
+    localStorage.removeItem(
+        COUPON_STORAGE_KEY
+    );
+
     checkoutItemsContainer.innerHTML =
         `
             <div class="checkout-empty-order">
-                <p
-                    class="checkout-empty-order-text"
-                    data-i18n="checkout.emptyOrder"
-                >
-                    Your cart is empty.
+                <p class="checkout-empty-order-text">
+                    ${escapeHTML(
+                        t(
+                            "checkout.emptyOrder",
+                            language
+                        )
+                    )}
                 </p>
                                <a
                     href="shop.html"
                     class="checkout-empty-order-link"
-                    data-i18n="checkout.continueShopping"
                 >
-                    Continue Shopping
+                    ${escapeHTML(
+                        t(
+                            "checkout.continueShopping",
+                            language
+                        )
+                    )}
                 </a>
             </div>
         `;
@@ -397,7 +366,10 @@ function renderOrder() {
 
     let discount = 0;
     const appliedCoupon = localStorage.getItem(COUPON_STORAGE_KEY);
-    if (appliedCoupon === "sale20" && subtotal > 0) {
+    if (
+        VALID_COUPONS.includes(appliedCoupon) &&
+        subtotal > 0
+    ) {
         discount = subtotal * 0.20;
     }
 
@@ -921,6 +893,10 @@ checkoutForm.addEventListener(
     event => {
         event.preventDefault();
 
+        if (isSubmitting) {
+            return;
+        }
+
         const cart =
             getCart();
 
@@ -949,90 +925,98 @@ checkoutForm.addEventListener(
 
         normalizeFormValues();
 
-        const selectedPayment =
-            document.querySelector(
-                'input[name="payment"]:checked'
-            )?.value;
-
         const language =
             getCurrentLanguage();
 
-        // Clear cart after successful order submission
-        localStorage.removeItem(
-            CART_STORAGE_KEY
-        );
+        const completeOrder = () => {
+            // Clear cart after successful order submission
+            localStorage.removeItem(
+                CART_STORAGE_KEY
+            );
 
-        Swal.fire({
-            icon: "success",
+            localStorage.removeItem(
+                COUPON_STORAGE_KEY
+            );
 
-            title: t(
+            renderOrder();
+        };
+
+        const successTitle =
+            t(
                 "checkout.orderPlacedTitle",
                 language
-            ),
+            );
 
-            text: t(
+        const successMessage =
+            t(
                 "checkout.orderPlacedMessage",
                 language
-            ),
+            );
 
-            confirmButtonText: t(
-                "checkout.continue",
-                language
-            ),
+        isSubmitting = true;
 
-            confirmButtonColor:
-                "#c69a3a"
-        }).then(() => {
-            renderOrder();
-        });
+        if (typeof Swal !== "undefined") {
+            placeOrderButton.disabled =
+                true;
 
-        console.log(
-            "Order data:",
-            {
-                payment:
-                    selectedPayment,
+            let dialog;
 
-                cart,
+            try {
+                dialog = Swal.fire({
+                    icon: "success",
 
-                customer: {
-                    firstName:
-                        firstNameInput.value,
+                    title: successTitle,
 
-                    lastName:
-                        lastNameInput.value,
+                    text: successMessage,
 
-                    company:
-                        companyInput.value,
+                    confirmButtonText: t(
+                        "checkout.continue",
+                        language
+                    ),
 
-                    country:
-                        countryInput.value,
+                    confirmButtonColor:
+                        "#c69a3a"
+                });
+            } catch {
+                isSubmitting = false;
 
-                    streetAddress:
-                        streetAddressInput.value,
+                placeOrderButton.disabled =
+                    false;
 
-                    apartment:
-                        apartmentInput.value,
-
-                    city:
-                        cityInput.value,
-
-                    state:
-                        stateInput.value,
-
-                    zipCode:
-                        zipCodeInput.value,
-
-                    phone:
-                        phoneInput.value,
-
-                    email:
-                        emailInput.value,
-
-                    orderNotes:
-                        orderNotesInput.value
-                }
+                return;
             }
-        );
+
+            Promise.resolve(dialog)
+                .then(result => {
+                    if (
+                        result &&
+                        result.isConfirmed ===
+                        true
+                    ) {
+                        completeOrder();
+                    } else {
+                        placeOrderButton.disabled =
+                            false;
+                    }
+                })
+                .catch(() => {
+                    placeOrderButton.disabled =
+                        false;
+                })
+                .finally(() => {
+                    isSubmitting = false;
+                });
+        } else {
+            try {
+                alert(
+                    `${successTitle}\n\n${successMessage}`
+                );
+
+                completeOrder();
+            } finally {
+                isSubmitting = false;
+            }
+        }
     }
 );
 
@@ -1041,7 +1025,9 @@ window.addEventListener(
     event => {
         if (
             event.key ===
-            CART_STORAGE_KEY
+            CART_STORAGE_KEY ||
+            event.key ===
+            COUPON_STORAGE_KEY
         ) {
             renderOrder();
         }

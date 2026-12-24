@@ -1,0 +1,20 @@
+{
+  "name": "coffee-shop-project",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Coffee Shop static frontend built with HTML, CSS, and vanilla JavaScript ES modules.",
+  "type": "module",
+  "scripts": {
+    "serve": "node tests/support/static-server.mjs",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "node --test tests/unit/*.test.js",
+    "test:e2e": "playwright test",
+    "test:e2e:install": "playwright install chromium"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0"
+  }
+}

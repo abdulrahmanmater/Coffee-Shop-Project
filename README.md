@@ -849,6 +849,58 @@ or:
 index.html
 ```
 
+### Using the bundled static server
+
+If Node.js is installed, the project can be served without any extra tools:
+
+```bash
+npm run serve
+```
+
+The site is then available at `http://127.0.0.1:5050`. Set `PORT` to use a different port (for example `PORT=8080 npm run serve`).
+
+---
+
+## Automated Tests
+
+The project includes a regression suite: fast unit tests for the shared JavaScript modules and Playwright browser tests that exercise the real pages.
+
+### Prerequisites
+
+- Node.js 20 or newer (includes `npm` and the built-in `node:test` runner)
+- Internet access during install, and for the CDN assets the pages load (Bootstrap, Font Awesome, SweetAlert2)
+
+### Install test dependencies
+
+```bash
+npm install
+npm run test:e2e:install
+```
+
+`npm run test:e2e:install` downloads the Chromium build used by Playwright. It only needs to be run once per machine (or after upgrading Playwright).
+
+### Run the tests
+
+| Command | What it covers |
+| --- | --- |
+| `npm run test:unit` | Node's built-in test runner, no browser needed. Covers cart normalization and validation (`js/cart-storage.js`), registration/login/session handling (`js/auth.js`), and translations plus theme helpers (`js/i18n.js`, `js/theme.js`). `localStorage` is replaced with an in-memory stub. |
+| `npm run test:e2e` | Playwright browser tests. Covers page smoke checks (every page loads with no JS errors, no missing local assets, and no failed local requests), navbar navigation, product options and cart flows, checkout validation and confirmation handling, sign-up/sign-in/account flows, English/Arabic and dark/light preferences, and desktop/mobile overflow checks. Playwright starts the bundled static server automatically. |
+| `npm test` | Runs `test:unit` first, then `test:e2e`. |
+
+Every browser test runs in a fresh browser context with empty storage, so the tests never read or change the data in your own browser. Test data only lives in the temporary browser profile created by Playwright and in `test-results/`.
+
+### Interpret the results
+
+- The unit runner prints a TAP summary (`# tests`, `# pass`, `# fail`, `# skipped`). A non-zero exit code means at least one test failed.
+- Playwright prints one line per test plus a summary (`passed`, `failed`, `skipped`, `did not run`). On failure it saves a screenshot and an error context file. Locally these are written to a fresh folder under the OS temp directory (the path is printed in the failure output); on CI they go to `test-results/` and are uploaded as a workflow artifact. To keep artifacts in a fixed folder locally, run with `PLAYWRIGHT_OUTPUT_DIR=test-results npm run test:e2e`.
+- Skipped tests are not passing tests; check the summary counts rather than only the exit code.
+- If port `5050` is already in use, set `PORT` for the test run, for example `PORT=8080 npm run test:e2e`.
+- To run a single spec or a single test while developing: `npx playwright test tests/e2e/cart.spec.js` or `npx playwright test -g "coupon"`.
+
+### Continuous integration
+
+`.github/workflows/tests.yml` runs `npm run test:unit` and `npm run test:e2e` on every push and pull request using Node.js 22 and Chromium on Ubuntu. It only runs tests; it does not deploy the site.
+
 ---
 
 ##  Current Status

@@ -1,7 +1,15 @@
 import {
-    t,
-    normalizeLanguage
+    normalizeLanguage,
+    getMessage
 } from "./i18n.js";
+
+import { showError, clearError } from "./form-errors.js";
+
+import {
+    validateName,
+    validateEmail,
+    validatePhone
+} from "./validation.js";
 
 
 const bookingForm =
@@ -43,21 +51,6 @@ if (
 ) {
     throw new Error(
         "Booking form elements could not be found."
-    );
-}
-
-
-function getCurrentLanguage() {
-    return normalizeLanguage(
-        document.documentElement.lang
-    );
-}
-
-
-function getMessage(key) {
-    return t(
-        `validation.${key}`,
-        getCurrentLanguage()
     );
 }
 
@@ -105,181 +98,6 @@ dateInput.min =
 dateInput.max =
     formatDate(maxBookingDate);
 
-
-function showError(input, message) {
-    clearError(input);
-
-    input.classList.add(
-        "is-invalid"
-    );
-
-    const error =
-        document.createElement("div");
-
-    error.className =
-        "validation-error";
-
-    error.textContent =
-        message;
-
-    input.insertAdjacentElement(
-        "afterend",
-        error
-    );
-}
-
-
-function clearError(input) {
-    input.classList.remove(
-        "is-invalid"
-    );
-
-    const existingError =
-        input.nextElementSibling;
-
-    if (
-        existingError &&
-        existingError.classList.contains(
-            "validation-error"
-        )
-    ) {
-        existingError.remove();
-    }
-}
-
-
-function validateName() {
-    const value =
-        nameInput.value.trim();
-
-    if (!value) {
-        showError(
-            nameInput,
-            getMessage("nameRequired")
-        );
-
-        return false;
-    }
-
-    if (value.length < 2) {
-        showError(
-            nameInput,
-            getMessage("nameTooShort")
-        );
-
-        return false;
-    }
-
-    if (value.length > 50) {
-        showError(
-            nameInput,
-            getMessage("nameTooLong")
-        );
-
-        return false;
-    }
-
-    // Validate that the value contains only letters, spaces, apostrophes, or hyphens.
-    // \p{L} supports letters from all languages, including Arabic.
-    // The + requires at least one character, while ^ and $ ensure the entire value matches.
-    if (
-        !/^[\p{L}\s'-]+$/u.test(
-            value
-        )
-    ) {
-        showError(
-            nameInput,
-            getMessage("invalidName")
-        );
-        return false;
-    }
-    clearError(nameInput);
-    return true;
-}
-function validateEmail() {
-    const value =
-        emailInput.value.trim();
-
-    if (!value) {
-        showError(
-            emailInput,
-            getMessage("emailRequired")
-        );
-
-        return false;
-    }
-
-    if (value.length > 100) {
-        showError(
-            emailInput,
-            getMessage("emailTooLong")
-        );
-
-        return false;
-    }
-
-    const emailPattern =
-        /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (
-        !emailPattern.test(value)
-    ) {
-        showError(
-            emailInput,
-            getMessage("invalidEmail")
-        );
-
-        return false;
-    }
-
-    clearError(emailInput);
-
-    return true;
-}
-
-function validatePhone() {
-    const value =
-        phoneInput.value.trim();
-
-    if (!value) {
-        showError(
-            phoneInput,
-            getMessage(
-                "phoneRequired"
-            )
-        );
-
-        return false;
-    }
-
-    const normalizedValue =
-        value.replace(
-            /[\s-]/g,
-            ""
-        );
-
-    const egyptianPhonePattern =
-        /^(?:01[0125]\d{8}|\+201[0125]\d{8})$/;
-
-    if (
-        !egyptianPhonePattern.test(
-            normalizedValue
-        )
-    ) {
-        showError(
-            phoneInput,
-            getMessage(
-                "invalidEgyptianPhone"
-            )
-        );
-
-        return false;
-    }
-
-    clearError(phoneInput);
-
-    return true;
-}
 
 function validateDate() {
     const value =
@@ -419,18 +237,18 @@ function validateMessage() {
 
 nameInput.addEventListener(
     "input",
-    validateName
+    () => validateName(nameInput)
 );
 
 
 emailInput.addEventListener(
     "input",
-    validateEmail
+    () => validateEmail(emailInput)
 );
 
 phoneInput.addEventListener(
     "input",
-    validatePhone
+    () => validatePhone(phoneInput)
 );
 
 dateInput.addEventListener(
@@ -457,9 +275,9 @@ bookingForm.addEventListener(
         event.preventDefault();
 
         const isFormValid =
-            validateName() &&
-            validateEmail() &&
-            validatePhone() &&
+            validateName(nameInput) &&
+            validateEmail(emailInput) &&
+            validatePhone(phoneInput) &&
             validateDate() &&
             validatePeople() &&
             validateMessage();

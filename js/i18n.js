@@ -9,6 +9,10 @@ export function normalizeLanguage(language) {
   return language === LANGUAGES.AR ? LANGUAGES.AR : LANGUAGES.EN;
 }
 
+export function getCurrentLanguage() {
+  return normalizeLanguage(document.documentElement.lang);
+}
+
 const translations = {
   en: {
     common: {
@@ -308,10 +312,6 @@ const translations = {
       invalidEgyptianPhone: "Please enter a valid Egyptian phone number.",
 
       orderNotesTooLong: "Order notes must not exceed 500 characters.",
-
-      phoneRequired: "Please enter your phone number.",
-
-      invalidEgyptianPhone: "Please enter a valid Egyptian phone number.",
 
       nameRequired: "Please enter your full name.",
 
@@ -1093,30 +1093,6 @@ const translations = {
       forgotPassword: "نسيت كلمة المرور؟",
     },
 
-    locations: {
-      details: "MENU & DETAILS",
-
-      cairo: {
-        city: "CAIRO",
-
-        name: "Fifth Settlement Branch",
-
-        address: "North 90th Street, Fifth Settlement\nCairo, Egypt",
-
-        imageAlt: "Cairo Amaya coffee shop",
-      },
-
-      giza: {
-        city: "GIZA",
-
-        name: "Sheikh Zayed Branch",
-
-        address: "Central Axis Road, Sheikh Zayed\nGiza, Egypt",
-
-        imageAlt: "Giza Amaya coffee shop",
-      },
-    },
-
     contact: {
       details: "القائمة والتفاصيل",
 
@@ -1205,30 +1181,6 @@ const translations = {
       total: "الإجمالي",
 
       placeOrder: "إتمام الطلب",
-    },
-
-    locations: {
-      details: "القائمة والتفاصيل",
-
-      cairo: {
-        city: "القاهرة",
-
-        name: "فرع التجمع الخامس",
-
-        address: "شارع التسعين الشمالي، التجمع الخامس\nالقاهرة، مصر",
-
-        imageAlt: "مقهى أمايا في القاهرة",
-      },
-
-      giza: {
-        city: "الجيزة",
-
-        name: "فرع الشيخ زايد",
-
-        address: "المحور المركزي، الشيخ زايد\nالجيزة، مصر",
-
-        imageAlt: "مقهى أمايا في الجيزة",
-      },
     },
 
     account: {
@@ -1331,10 +1283,6 @@ const translations = {
       invalidEgyptianPhone: "من فضلك أدخل رقم هاتف مصري صحيح.",
 
       orderNotesTooLong: "يجب ألا تزيد ملاحظات الطلب عن 500 حرف.",
-
-      phoneRequired: "Please enter your phone number.",
-
-      invalidEgyptianPhone: "Please enter a valid Egyptian phone number.",
 
       nameRequired: "من فضلك أدخل اسمك الكامل.",
 
@@ -1969,6 +1917,20 @@ export function t(key, language = LANGUAGES.EN) {
   }
 
   return typeof value === "string" ? value : key;
+}
+
+export function translate(key) {
+    return t(
+        key,
+        getCurrentLanguage()
+    );
+}
+
+export function getMessage(key) {
+    return t(
+        `validation.${key}`,
+        getCurrentLanguage()
+    );
 }
 
 // Apply Language

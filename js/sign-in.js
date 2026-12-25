@@ -7,8 +7,10 @@ import {
 
 import {
     t,
-    normalizeLanguage
+    getCurrentLanguage
 } from "./i18n.js";
+
+import { showFieldError, clearFieldError } from "./field-errors.js";
 
 
 const signInForm =
@@ -50,15 +52,6 @@ const buttonSpinner =
     document.getElementById(
         "buttonSpinner"
     );
-
-
-// Get Current Language
-
-function getCurrentLanguage() {
-    return normalizeLanguage(
-        document.documentElement.lang
-    );
-}
 
 
 // Redirect Authenticated User
@@ -103,43 +96,6 @@ function togglePasswordVisibility() {
             ? "Hide password"
             : "Show password"
     );
-}
-
-
-// Show Field Error
-
-function showFieldError(
-    input,
-    errorElement,
-    message
-) {
-    input.classList.add(
-        "is-invalid"
-    );
-
-    errorElement.textContent =
-        message;
-
-    errorElement.style.display =
-        "block";
-}
-
-
-// Clear Field Error
-
-function clearFieldError(
-    input,
-    errorElement
-) {
-    input.classList.remove(
-        "is-invalid"
-    );
-
-    errorElement.textContent =
-        "";
-
-    errorElement.style.display =
-        "none";
 }
 
 

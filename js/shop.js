@@ -3,13 +3,14 @@
 import { products } from "../data/products.data.js";
 
 import {
-    getCurrentUser,
-} from "./auth.js";
-
-import {
     t,
-    normalizeLanguage,
 } from "./i18n.js";
+
+import { getCurrentLanguage } from "./current-language.js";
+
+import { getCategoryName } from "./product-labels.js";
+
+import { getProductPriceRange } from "./product-pricing.js";
 
 
 const productsSection =
@@ -92,102 +93,6 @@ const categories = [
         )
     ),
 ].sort();
-
-
-// Get Current Language
-
-function getCurrentLanguage() {
-    const currentUser =
-        getCurrentUser();
-
-    return normalizeLanguage(
-        currentUser?.preferences
-            ?.language ??
-        document.documentElement.lang
-    );
-}
-
-
-// Get Category Name
-
-function getCategoryName(
-    category,
-    language
-) {
-    const translationKey =
-        `shop.categoryNames.${category}`;
-
-    const translatedCategory =
-        t(
-            translationKey,
-            language
-        );
-
-    if (
-        translatedCategory !==
-        translationKey
-    ) {
-        return translatedCategory;
-    }
-
-    return category
-        .replaceAll(
-            "-",
-            " "
-        )
-        .replace(
-            /\b\w/g,
-            letter =>
-                letter.toUpperCase()
-        );
-}
-
-
-// Get Product Price Range
-
-function getProductPriceRange(
-    product
-) {
-    if (
-        !Array.isArray(
-            product.variants
-        ) ||
-        product.variants.length === 0
-    ) {
-        return null;
-    }
-
-    const prices =
-        product.variants
-            .map(
-                variant =>
-                    Number(
-                        variant.price
-                    )
-            )
-            .filter(
-                price =>
-                    Number.isFinite(
-                        price
-                    )
-            );
-
-    if (
-        prices.length === 0
-    ) {
-        return null;
-    }
-
-    return {
-        min: Math.min(
-            ...prices
-        ),
-
-        max: Math.max(
-            ...prices
-        ),
-    };
-}
 
 
 // Get Number Parameter

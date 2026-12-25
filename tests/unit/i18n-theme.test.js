@@ -200,6 +200,58 @@ describe("i18n translation lookup", () => {
       }
     }
   });
+
+  it("returns the Arabic phone validation messages in Arabic", () => {
+    assert.equal(t("validation.phoneRequired", "ar"), "من فضلك أدخل رقم هاتفك.");
+    assert.equal(
+      t("validation.invalidEgyptianPhone", "ar"),
+      "من فضلك أدخل رقم هاتف مصري صحيح."
+    );
+  });
+
+  it("keeps the English phone validation and neighboring validation messages unchanged", () => {
+    assert.equal(t("validation.phoneRequired", "en"), "Please enter your phone number.");
+    assert.equal(
+      t("validation.invalidEgyptianPhone", "en"),
+      "Please enter a valid Egyptian phone number."
+    );
+    assert.equal(
+      t("validation.orderNotesTooLong", "en"),
+      "Order notes must not exceed 500 characters."
+    );
+    assert.equal(t("validation.nameRequired", "en"), "Please enter your full name.");
+    assert.equal(
+      t("validation.orderNotesTooLong", "ar"),
+      "يجب ألا تزيد ملاحظات الطلب عن 500 حرف."
+    );
+    assert.equal(t("validation.nameRequired", "ar"), "من فضلك أدخل اسمك الكامل.");
+  });
+
+  it("keeps the effective Arabic locations translations unchanged", () => {
+    const expectedLocations = {
+      "locations.title": "فروعنا",
+      "locations.openingHours": "مواعيد العمل",
+      "locations.details": "القائمة والتفاصيل",
+      "locations.weekdays1": "السبت - الأربعاء",
+      "locations.weekdays2": "الخميس - الجمعة",
+      "locations.cairo.city": "القاهرة",
+      "locations.cairo.name": "فرع التجمع الخامس",
+      "locations.cairo.address": "شارع التسعين الشمالي، التجمع الخامس\nالقاهرة، مصر",
+      "locations.cairo.imageAlt": "فرع القاهرة",
+      "locations.cairo.mapTitle": "خريطة فرع القاهرة",
+      "locations.giza.city": "الجيزة",
+      "locations.giza.name": "فرع الشيخ زايد",
+      "locations.giza.address": "طريق المحور المركزي، الشيخ زايد\nالجيزة، مصر",
+      "locations.giza.imageAlt": "فرع الجيزة",
+      "locations.giza.mapTitle": "خريطة فرع الجيزة",
+    };
+
+    const actualLocations = Object.fromEntries(
+      Object.keys(expectedLocations).map((key) => [key, t(key, "ar")])
+    );
+
+    assert.deepEqual(actualLocations, expectedLocations);
+  });
 });
 
 describe("applyLanguage", () => {

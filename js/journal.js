@@ -1,7 +1,8 @@
 import {
     t,
     applyLanguage,
-    normalizeLanguage
+    getCurrentLanguage,
+    translate
 } from "./i18n.js";
 
 import {
@@ -60,21 +61,6 @@ try {
     }
 } catch {
     likesState = {};
-}
-
-
-function getCurrentLanguage() {
-    return normalizeLanguage(
-        document.documentElement.lang
-    );
-}
-
-
-function translate(key) {
-    return t(
-        key,
-        getCurrentLanguage()
-    );
 }
 
 

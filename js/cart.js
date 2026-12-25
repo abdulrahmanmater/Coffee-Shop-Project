@@ -2,7 +2,8 @@
 
 import {
   t,
-  normalizeLanguage
+  normalizeLanguage,
+  getCurrentLanguage
 } from "./i18n.js";
 
 import {
@@ -12,11 +13,13 @@ import {
   saveCart
 } from "./cart-storage.js";
 
-const VALID_COUPONS = [
-  "mai20",
-  "jack20",
-  "sale20"
-];
+import {
+  COUPON_STORAGE_KEY,
+  calculateDiscount,
+  isValidCoupon
+} from "./store-config.js";
+
+import { formatPrice, escapeHTML } from "./format.js";
 
 const cartItemsContainer = document.querySelector("#cartItems");
 
@@ -29,22 +32,6 @@ const cartDiscountElement = document.querySelector("#cartDiscount");
 const couponInput = document.querySelector("#couponInput");
 const applyCouponBtn = document.querySelector("#applyCouponBtn");
 
-const COUPON_STORAGE_KEY = "coffee-shop-coupon";
-
-// Get Current Language
-
-function getCurrentLanguage() {
-  return normalizeLanguage(
-    document.documentElement.lang
-  );
-}
-
-// Format Price
-
-function formatPrice(price) {
-  return `$${Number(price).toFixed(2)}`;
-}
-
 // Calculate Cart Total
 
 function calculateCartTotal(cart) {
@@ -52,17 +39,6 @@ function calculateCartTotal(cart) {
     (total, item) => total + Number(item.unitPrice) * Number(item.quantity),
     0,
   );
-}
-
-// Escape HTML
-
-function escapeHTML(value) {
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
 }
 
 // Remove Cart Item
@@ -256,14 +232,8 @@ function renderCart() {
 function updateCartTotals(cart) {
   const subtotal = calculateCartTotal(cart);
 
-  let discount = 0;
   const appliedCoupon = localStorage.getItem(COUPON_STORAGE_KEY);
-  if (
-    VALID_COUPONS.includes(appliedCoupon) &&
-    subtotal > 0
-  ) {
-    discount = subtotal * 0.2;
-  }
+  const discount = calculateDiscount(subtotal, appliedCoupon);
 
   if (cartSubtotalElement) {
     cartSubtotalElement.textContent = formatPrice(subtotal);
@@ -332,7 +302,7 @@ function addCartEvents() {
 
       const code = couponInput.value.trim().toLowerCase();
 
-      if (VALID_COUPONS.includes(code)) {
+      if (isValidCoupon(code)) {
         localStorage.setItem(COUPON_STORAGE_KEY, code);
         alert(t("cart.couponApplied", language));
       } else {

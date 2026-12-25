@@ -1,6 +1,6 @@
 import {
-    t,
-    normalizeLanguage
+    normalizeLanguage,
+    translate
 } from "./i18n.js";
 
 import {
@@ -12,21 +12,6 @@ const faqAccordion =
     document.getElementById(
         "faqAccordion"
     );
-
-
-function getCurrentLanguage() {
-    return normalizeLanguage(
-        document.documentElement.lang
-    );
-}
-
-
-function translate(key) {
-    return t(
-        key,
-        getCurrentLanguage()
-    );
-}
 
 
 function createFaqItem(faq) {

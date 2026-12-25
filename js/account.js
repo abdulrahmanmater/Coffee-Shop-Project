@@ -17,7 +17,8 @@ import {
 import {
     applyLanguage,
     normalizeLanguage,
-    t
+    t,
+    getCurrentLanguage
 } from "./i18n.js";
 
 // Get Current User
@@ -113,13 +114,6 @@ function initializeAccount(user) {
 
     let selectedAvatar =
         user.avatar;
-
-
-    function getCurrentLanguage() {
-        return normalizeLanguage(
-            document.documentElement.lang
-        );
-    }
 
 
     // Populate Account Data

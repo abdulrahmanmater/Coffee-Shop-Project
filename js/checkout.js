@@ -2,7 +2,9 @@
 
 import {
     t,
-    normalizeLanguage
+    normalizeLanguage,
+    getCurrentLanguage,
+    getMessage
 } from "./i18n.js";
 
 import {
@@ -10,15 +12,21 @@ import {
     getCart
 } from "./cart-storage.js";
 
-const COUPON_STORAGE_KEY = "coffee-shop-coupon";
+import {
+    COUPON_STORAGE_KEY,
+    SHIPPING_COST,
+    calculateDiscount
+} from "./store-config.js";
 
-const SHIPPING_COST = 5;
+import { formatPrice, escapeHTML } from "./format.js";
 
-const VALID_COUPONS = [
-    "mai20",
-    "jack20",
-    "sale20"
-];
+import { showError, clearError } from "./form-errors.js";
+
+import {
+    validateName,
+    validateEmail,
+    validatePhone
+} from "./validation.js";
 
 let isSubmitting = false;
 const checkoutForm =
@@ -135,27 +143,6 @@ if (
     );
 }
 
-function getCurrentLanguage() {
-    return normalizeLanguage(
-        document.documentElement.lang
-    );
-}
-
-function getMessage(key) {
-    return t(
-        `validation.${key}`,
-        getCurrentLanguage()
-    );
-}
-
-function formatPrice(
-    price
-) {
-    return `$${Number(
-        price
-    ).toFixed(2)}`;
-}
-
 function calculateSubtotal(
     cart
 ) {
@@ -180,32 +167,6 @@ function calculateTotal(
 ) {
     return subtotal +
         SHIPPING_COST;
-}
-
-function escapeHTML(
-    value
-) {
-    return String(value)
-        .replaceAll(
-            "&",
-            "&amp;"
-        )
-        .replaceAll(
-            "<",
-            "&lt;"
-        )
-        .replaceAll(
-            ">",
-            "&gt;"
-        )
-        .replaceAll(
-            '"',
-            "&quot;"
-        )
-        .replaceAll(
-            "'",
-            "&#039;"
-        );
 }
 
 function renderEmptyOrder() {
@@ -364,14 +325,9 @@ function renderOrder() {
             cart
         );
 
-    let discount = 0;
-    const appliedCoupon = localStorage.getItem(COUPON_STORAGE_KEY);
-    if (
-        VALID_COUPONS.includes(appliedCoupon) &&
-        subtotal > 0
-    ) {
-        discount = subtotal * 0.20;
-    }
+    const appliedCoupon =
+        localStorage.getItem(COUPON_STORAGE_KEY);
+    const discount = calculateDiscount(subtotal, appliedCoupon);
 
     const total = subtotal - discount + SHIPPING_COST;
 
@@ -401,95 +357,6 @@ function renderOrder() {
         );
     placeOrderButton.disabled =
         false;
-}
-
-function showError(
-    input,
-    message
-) {
-    clearError(input);
-    input.classList.add(
-        "is-invalid"
-    );
-    const error =
-        document.createElement(
-            "div"
-        );
-    error.className =
-        "validation-error";
-    error.textContent =
-        message;
-    input.insertAdjacentElement(
-        "afterend",
-        error
-    );
-}
-
-function clearError(
-    input
-) {
-    input.classList.remove(
-        "is-invalid"
-    );
-    const existingError =
-        input.nextElementSibling;
-    if (
-        existingError &&
-        existingError.classList.contains(
-            "validation-error"
-        )
-    ) {
-        existingError.remove();
-    }
-}
-
-function validateName(
-    input
-) {
-    const value =
-        input.value.trim();
-    if (!value) {
-        showError(
-            input,
-            getMessage(
-                "nameRequired"
-            )
-        );
-        return false;
-    }
-    if (value.length < 2) {
-        showError(
-            input,
-            getMessage(
-                "nameTooShort"
-            )
-        );
-        return false;
-    }
-    if (value.length > 50) {
-        showError(
-            input,
-            getMessage(
-                "nameTooLong"
-            )
-        );
-        return false;
-    }
-    if (
-        !/^[\p{L}\s'-]+$/u.test(
-            value
-        )
-    ) {
-        showError(
-            input,
-            getMessage(
-                "invalidName"
-            )
-        );
-        return false;
-    }
-    clearError(input);
-    return true;
 }
 
 function validateCompany() {
@@ -628,86 +495,6 @@ function validateZipCode() {
     return true;
 }
 
-function validatePhone() {
-    const value =
-        phoneInput.value.trim();
-    if (!value) {
-        showError(
-            phoneInput,
-            getMessage(
-                "phoneRequired"
-            )
-        );
-        return false;
-    }
-    const normalizedValue =
-        value.replace(
-            /[\s-]/g,
-            ""
-        );
-    const egyptianPhonePattern =
-        /^(?:01[0125]\d{8}|\+201[0125]\d{8})$/;
-    if (
-        !egyptianPhonePattern.test(
-            normalizedValue
-        )
-    ) {
-        showError(
-            phoneInput,
-            getMessage(
-                "invalidEgyptianPhone"
-            )
-        );
-        return false;
-    }
-    clearError(
-        phoneInput
-    );
-    return true;
-}
-
-function validateEmail() {
-    const value =
-        emailInput.value.trim();
-    if (!value) {
-        showError(
-            emailInput,
-            getMessage(
-                "emailRequired"
-            )
-        );
-        return false;
-    }
-    if (value.length > 100) {
-        showError(
-            emailInput,
-            getMessage(
-                "emailTooLong"
-            )
-        );
-        return false;
-    }
-    const emailPattern =
-        /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (
-        !emailPattern.test(
-            value
-        )
-    ) {
-        showError(
-            emailInput,
-            getMessage(
-                "invalidEmail"
-            )
-        );
-        return false;
-    }
-    clearError(
-        emailInput
-    );
-    return true;
-}
-
 function validateApartment() {
     const value =
         apartmentInput.value.trim();
@@ -781,8 +568,8 @@ function validateCheckoutForm() {
         ) &&
         validateState() &&
         validateZipCode() &&
-        validatePhone() &&
-        validateEmail() &&
+        validatePhone(phoneInput) &&
+        validateEmail(emailInput) &&
         validateOrderNotes()
     );
 }
@@ -875,12 +662,12 @@ zipCodeInput.addEventListener(
 
 phoneInput.addEventListener(
     "input",
-    validatePhone
+    () => validatePhone(phoneInput)
 );
 
 emailInput.addEventListener(
     "input",
-    validateEmail
+    () => validateEmail(emailInput)
 );
 
 orderNotesInput.addEventListener(

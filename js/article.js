@@ -3,8 +3,8 @@ import {
 } from "../data/journal.data.js";
 
 import {
-    t,
-    normalizeLanguage
+    getCurrentLanguage,
+    translate
 } from "./i18n.js";
 
 
@@ -12,21 +12,6 @@ const articleDetails =
     document.getElementById(
         "articleDetails"
     );
-
-
-function getCurrentLanguage() {
-    return normalizeLanguage(
-        document.documentElement.lang
-    );
-}
-
-
-function translate(key) {
-    return t(
-        key,
-        getCurrentLanguage()
-    );
-}
 
 
 function formatDate(dateString) {

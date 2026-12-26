@@ -94,6 +94,7 @@
 
   .shop-btn:hover {
     background-color: var(--coffee-primary);
+    color: var(--coffee-on-primary);
   }
 }
 
@@ -232,7 +233,7 @@
 
     &:hover {
       background-color: var(--coffee-primary);
-      color: var(--coffee-text);
+      color: var(--coffee-on-primary);
     }
   }
 }
@@ -280,7 +281,7 @@
 
     &:hover {
       background-color: var(--coffee-primary);
-      color: var(--coffee-text);
+      color: var(--coffee-on-primary);
     }
   }
 
@@ -369,7 +370,7 @@
 
     &:hover {
       background-color: var(--coffee-primary);
-      color: var(--coffee-text);
+      color: var(--coffee-on-primary);
     }
   }
 

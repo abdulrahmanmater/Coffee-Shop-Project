@@ -163,6 +163,11 @@ export function initializeScrollToTop() {
             transform: scale(1.1);
         }
 
+        #scrollToTopBtn:focus-visible {
+            outline: 2px solid var(--coffee-focus-ring);
+            outline-offset: 3px;
+        }
+
         @media (max-width: 767.98px) {
             #scrollToTopBtn {
                 bottom: 20px;

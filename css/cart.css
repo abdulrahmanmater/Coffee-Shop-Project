@@ -125,7 +125,7 @@
   color: var(--coffee-text);
   background-color: var(--coffee-surface);
 
-  border: 1px solid var(--coffee-border);
+  border: 1px solid var(--coffee-border-strong);
   border-radius: 0;
 
   text-align: center;
@@ -136,8 +136,11 @@
   background-color: var(--coffee-surface);
 
   border-color: var(--coffee-primary);
+}
 
-  box-shadow: 0 0 0 0.15rem rgb(198 154 58 / 12%);
+.cart-qty-input:focus-visible {
+  outline: 2px solid var(--coffee-focus-ring);
+  outline-offset: 2px;
 }
 
 .btn-remove {
@@ -164,7 +167,7 @@
 }
 
 .btn-remove:hover {
-  color: #d16565;
+  color: var(--coffee-error);
   transform: scale(1.05);
 }
 
@@ -194,7 +197,7 @@
   color: var(--coffee-text);
   background-color: transparent;
 
-  border: 1px solid var(--coffee-border);
+  border: 1px solid var(--coffee-border-strong);
   border-radius: 0;
 
   outline: none;
@@ -215,12 +218,17 @@
   border-color: var(--coffee-primary);
 }
 
+.coupon-input:focus-visible {
+  outline: 2px solid var(--coffee-focus-ring);
+  outline-offset: 2px;
+}
+
 .cart-action-btn {
   min-height: 2.75rem;
 
   padding: 0.7rem 1.25rem;
 
-  color: #0a0a09;
+  color: var(--coffee-on-primary);
   background-color: var(--coffee-primary);
 
   border: 1px solid var(--coffee-primary);
@@ -238,7 +246,7 @@
 }
 
 .cart-action-btn:hover {
-  color: #0a0a09;
+  color: var(--coffee-on-primary);
   background-color: var(--coffee-primary-light);
   border-color: var(--coffee-primary-light);
 
@@ -246,7 +254,7 @@
 }
 
 .cart-action-btn:focus-visible {
-  outline: 2px solid var(--coffee-primary);
+  outline: 2px solid var(--coffee-focus-ring);
   outline-offset: 3px;
 }
 
@@ -257,7 +265,7 @@
 
   background-color: var(--coffee-surface);
 
-  border: 1px solid var(--coffee-border);
+  border: 1px solid var(--coffee-border-strong);
 }
 
 .summary-card h2 {
@@ -318,7 +326,7 @@
   margin-top: 1.25rem;
   padding: 0.9rem 1rem;
 
-  color: #0a0a09;
+  color: var(--coffee-on-primary);
   background-color: var(--coffee-primary);
 
   border: 1px solid var(--coffee-primary);
@@ -336,7 +344,7 @@
 }
 
 .checkout-btn:hover {
-  color: #0a0a09;
+  color: var(--coffee-on-primary);
   background-color: var(--coffee-primary-light);
   border-color: var(--coffee-primary-light);
 
@@ -344,7 +352,7 @@
 }
 
 .checkout-btn:focus-visible {
-  outline: 2px solid var(--coffee-primary);
+  outline: 2px solid var(--coffee-focus-ring);
   outline-offset: 3px;
 }
 

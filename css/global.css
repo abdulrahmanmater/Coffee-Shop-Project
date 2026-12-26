@@ -18,15 +18,27 @@
   /* Text */
   --coffee-text: #f3efe8;
   --coffee-text-secondary: #c8c2b8;
-  --coffee-muted: #89847b;
+  --coffee-muted: #918c83;
+  /* Semantic */
+  --coffee-error: #e07a7a;
+  --coffee-success: #8fbe91;
+  --coffee-on-primary: #0a0a09;
   /* Border */
   --coffee-border: #2d2c28;
+  --coffee-border-strong: #746d5f;
+  /* Focus */
+  --coffee-focus-ring: #ddb65a;
+  --coffee-focus-ring-error: #e07a7a;
   /* Shadow */
   --coffee-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
   --coffee-shadow-hover: 0 20px 45px rgba(0, 0, 0, 0.5);
   /* Transparent */
   --coffee-bg-transparent: rgb(10 10 9 / 65%);
   --coffee-border-transparent: rgb(198 154 58 / 15%);
+  /* Checked form-check glyphs (Bootstrap hardcodes white, ~2.01:1 on --coffee-primary) */
+  --coffee-check-checkbox: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%230a0a09' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
+  --coffee-check-radio: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%230a0a09'/%3e%3c/svg%3e");
+  --coffee-check-indeterminate: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%230a0a09' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M6 10h8'/%3e%3c/svg%3e");
   /* Layout */
   --navbar-height: 70px;
 }
@@ -49,15 +61,24 @@ html[data-theme="light"] {
   --coffee-surface: #ede6da;
   --coffee-surface-light: #e5dccb;
   --coffee-card: #f7f2e9;
-  --coffee-primary: #9c7628;
-  --coffee-primary-light: #b88d34;
-  --coffee-primary-dark: #79591d;
+  --coffee-primary: #74541a;
+  --coffee-primary-light: #7a5a1b;
+  --coffee-primary-dark: #634612;
   --coffee-text: #231f1a;
   --coffee-text-secondary: #5b5144;
-  --coffee-muted: #766c60;
+  --coffee-muted: #665c50;
+  --coffee-error: #ad2828;
+  --coffee-success: #2d6833;
+  --coffee-on-primary: #f4efe6;
   --coffee-border: #d8ccba;
+  --coffee-border-strong: #82725b;
+  --coffee-focus-ring: #79591d;
+  --coffee-focus-ring-error: #ad2828;
   --coffee-bg-transparent: rgb(244 239 230 / 82%);
   --coffee-border-transparent: rgb(156 118 40 / 20%);
+  --coffee-check-checkbox: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23f4efe6' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
+  --coffee-check-radio: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%23f4efe6'/%3e%3c/svg%3e");
+  --coffee-check-indeterminate: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23f4efe6' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M6 10h8'/%3e%3c/svg%3e");
   --coffee-shadow: 0 12px 35px rgb(60 45 25 / 12%);
   --coffee-shadow-hover: 0 20px 45px rgb(60 45 25 / 18%);
 }
@@ -86,12 +107,62 @@ textarea {
   font: inherit;
 }
 
+/* Keyboard Focus Indicators */
+
+:focus-visible {
+  outline: 2px solid var(--coffee-focus-ring);
+  outline-offset: 3px;
+}
+
+.form-control.is-invalid:focus-visible,
+.is-invalid:focus-visible {
+  outline-color: var(--coffee-focus-ring-error);
+}
+
+/* Bootstrap replaces or suppresses the outline on several controls with a
+   low-contrast box-shadow; restore a single token-based focus ring. */
+.btn:focus-visible,
+.nav-link:focus-visible,
+.navbar-toggler:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible,
+.form-check-input:focus-visible,
+.page-link:focus-visible {
+  outline: 2px solid var(--coffee-focus-ring);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+/* Bootstrap .btn:focus-visible resets custom button colors via undefined
+   --bs-btn-hover-* variables; keep the intended base colors on keyboard focus. */
+.btn.auth-submit:focus-visible:not(:hover),
+.btn.account-save-button:focus-visible:not(:hover) {
+  color: var(--coffee-on-primary);
+  background-color: var(--coffee-primary);
+  border-color: var(--coffee-primary);
+}
+
+/* Bootstrap hardcodes a white checkmark/dot (--bs-form-check-bg-image) that
+   measures ~2.01:1 against the dark-theme --coffee-primary checked background.
+   Use on-primary glyphs so the checked indicator meets >=3:1 in both themes. */
+.form-check-input:checked[type="checkbox"] {
+  --bs-form-check-bg-image: var(--coffee-check-checkbox);
+}
+
+.form-check-input[type="checkbox"]:indeterminate {
+  --bs-form-check-bg-image: var(--coffee-check-indeterminate);
+}
+
+.form-check-input:checked[type="radio"] {
+  --bs-form-check-bg-image: var(--coffee-check-radio);
+}
+
 /* Cards */
 
 .card {
   background-color: var(--coffee-card);
   color: var(--coffee-text);
-  border-color: var(--coffee-border);
+  border-color: var(--coffee-border-strong);
 }
 
 /* Navbar */
@@ -130,6 +201,23 @@ textarea {
   width: auto;
   height: 50px;
   object-fit: contain;
+}
+
+/* Theme-aware logo: original artwork in dark theme, recolored copy
+   (identical alpha channel) in light theme. */
+.navbar-logo img.logo-light,
+.footer-logo img.logo-light {
+  display: none;
+}
+
+html[data-theme="light"] .navbar-logo img.logo-dark,
+html[data-theme="light"] .footer-logo img.logo-dark {
+  display: none;
+}
+
+html[data-theme="light"] .navbar-logo img.logo-light,
+html[data-theme="light"] .footer-logo img.logo-light {
+  display: block;
 }
 
 .navbar .navbar-collapse {
@@ -219,7 +307,7 @@ textarea {
   align-items: center;
   justify-content: center;
   padding: 0.65rem 1.15rem;
-  color: var(--coffee-bg) !important;
+  color: var(--coffee-on-primary) !important;
   background-color: var(--coffee-primary);
   border: 1px solid var(--coffee-primary);
   font-size: 0.68rem;
@@ -235,7 +323,7 @@ textarea {
 }
 
 .navbar .nav-book-table:hover {
-  color: var(--coffee-bg) !important;
+  color: var(--coffee-on-primary) !important;
   background-color: var(--coffee-primary-light);
   border-color: var(--coffee-primary-light);
   transform: translateY(-1px);
@@ -256,7 +344,7 @@ textarea {
   margin-inline-start: auto;
   padding: 0;
   color: var(--coffee-text-secondary);
-  border: 1px solid var(--coffee-border);
+  border: 1px solid var(--coffee-border-strong);
   border-radius: 4px;
   box-shadow: none !important;
 }
@@ -513,7 +601,7 @@ textarea {
   width: 34px;
   height: 34px;
   color: var(--coffee-text-secondary);
-  border: 1px solid var(--coffee-border);
+  border: 1px solid var(--coffee-border-strong);
   border-radius: 50%;
   font-size: 0.9rem;
   transition:

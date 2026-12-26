@@ -65,7 +65,7 @@
 
   background-color: var(--coffee-card);
 
-  border: 1px solid var(--coffee-border);
+  border: 1px solid var(--coffee-border-strong);
 
   border-radius: 12px;
 
@@ -177,7 +177,7 @@
 }
 
 .avatar-remove-button:hover {
-  color: #d96c6c;
+  color: var(--coffee-error);
 }
 
 .avatar-hint {
@@ -207,7 +207,7 @@
 
   background-color: var(--coffee-surface);
 
-  border-color: var(--coffee-border);
+  border-color: var(--coffee-border-strong);
 
   color: var(--coffee-text);
 
@@ -222,7 +222,13 @@
 
   color: var(--coffee-text);
 
-  box-shadow: 0 0 0 0.2rem rgb(198 154 58 / 10%);
+  box-shadow: none;
+}
+
+.account-card .form-control:focus-visible,
+.account-card .form-select:focus-visible {
+  outline: 2px solid var(--coffee-focus-ring);
+  outline-offset: 2px;
 }
 
 .account-card .form-control[readonly] {
@@ -240,11 +246,11 @@
 }
 
 .form-control.is-invalid {
-  border-color: #d96c6c;
+  border-color: var(--coffee-error);
 }
 
 .invalid-feedback {
-  color: #d96c6c;
+  color: var(--coffee-error);
 
   font-size: 0.75rem;
 }
@@ -260,11 +266,11 @@
 }
 
 .account-message.success {
-  color: #8fbe91;
+  color: var(--coffee-success);
 }
 
 .account-message.error {
-  color: #d96c6c;
+  color: var(--coffee-error);
 }
 
 .account-save-button {
@@ -278,7 +284,7 @@
 
   background-color: var(--coffee-primary);
 
-  color: var(--coffee-bg);
+  color: var(--coffee-on-primary);
 
   font-size: 0.7rem;
   font-weight: 700;
@@ -300,7 +306,7 @@
 
   border-color: var(--coffee-primary-light);
 
-  color: var(--coffee-bg);
+  color: var(--coffee-on-primary);
 
   transform: translateY(-1px);
 
@@ -416,9 +422,9 @@
 }
 
 .account-logout-button:hover {
-  border-color: rgb(217 108 108 / 25%);
+  border-color: color-mix(in srgb, var(--coffee-error) 25%, transparent);
 
-  color: #d96c6c;
+  color: var(--coffee-error);
 }
 
 /* Responsive */

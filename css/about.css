@@ -111,7 +111,7 @@
   padding: 30px;
   background-color: var(--coffee-card);
   color: var(--coffee-text);
-  border: 1px solid var(--coffee-border);
+  border: 1px solid var(--coffee-border-strong);
   border-radius: 6px;
   transition:
     border-color 0.3s ease,
@@ -159,7 +159,7 @@
   display: inline-block;
   padding: 12px 30px;
   background-color: var(--coffee-primary);
-  color: var(--coffee-bg);
+  color: var(--coffee-on-primary);
   font-weight: 600;
   text-decoration: none;
   border: 1px solid var(--coffee-primary);
@@ -266,7 +266,7 @@ html[dir="rtl"] .about-page .philosophy-section .card {
   height: 100%;
   overflow: hidden;
   background-color: var(--coffee-card);
-  border: 1px solid var(--coffee-border);
+  border: 1px solid var(--coffee-border-strong);
   transition:
     border-color 0.3s ease,
     transform 0.3s ease;

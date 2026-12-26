@@ -77,7 +77,7 @@
 
   gap: 15px;
 
-  border: 1px solid var(--coffee-border);
+  border: 1px solid var(--coffee-border-strong);
 }
 
 .journal-page .categories-filter {
@@ -91,7 +91,7 @@
 .journal-page .filter-btn {
   background: transparent;
 
-  border: 1px solid var(--coffee-border);
+  border: 1px solid var(--coffee-border-strong);
 
   padding: 8px 20px;
 
@@ -116,7 +116,7 @@
 .journal-page .filter-btn:hover {
   background-color: var(--coffee-primary);
 
-  color: var(--coffee-bg);
+  color: var(--coffee-on-primary);
 
   border-color: var(--coffee-primary);
 }
@@ -134,7 +134,7 @@
 
   padding-inline-start: 40px;
 
-  border: 1px solid var(--coffee-border);
+  border: 1px solid var(--coffee-border-strong);
 
   border-radius: 30px;
 
@@ -160,6 +160,11 @@
   border-color: var(--coffee-primary);
 
   background-color: var(--coffee-card);
+}
+
+.journal-page .search-box input:focus-visible {
+  outline: 2px solid var(--coffee-focus-ring);
+  outline-offset: 2px;
 }
 
 .journal-page .search-box input::placeholder {
@@ -206,7 +211,7 @@
 
   flex-direction: column;
 
-  border: 1px solid var(--coffee-border);
+  border: 1px solid var(--coffee-border-strong);
 }
 
 .journal-page .article-card:hover {
@@ -248,7 +253,7 @@
 
   background-color: var(--coffee-primary);
 
-  color: var(--coffee-bg);
+  color: var(--coffee-on-primary);
 
   padding: 4px 14px;
 
@@ -372,7 +377,7 @@
 }
 
 .journal-page .like-btn.liked {
-  color: #e74c3c;
+  color: var(--coffee-primary-light);
 }
 
 .journal-page .sidebar {
@@ -392,7 +397,7 @@
 
   box-shadow: var(--coffee-shadow);
 
-  border: 1px solid var(--coffee-border);
+  border: 1px solid var(--coffee-border-strong);
 }
 
 .journal-page .widget-title {
@@ -502,7 +507,7 @@
 
   padding: 12px;
 
-  border: 1px solid var(--coffee-border);
+  border: 1px solid var(--coffee-border-strong);
 
   border-radius: 8px;
 
@@ -521,6 +526,11 @@
   border-color: var(--coffee-primary);
 }
 
+.journal-page .newsletter-form input:focus-visible {
+  outline: 2px solid var(--coffee-focus-ring);
+  outline-offset: 2px;
+}
+
 .journal-page .newsletter-form input::placeholder {
   color: var(--coffee-muted);
 }
@@ -532,7 +542,7 @@
 
   background-color: var(--coffee-primary);
 
-  color: var(--coffee-bg);
+  color: var(--coffee-on-primary);
 
   border: 1px solid var(--coffee-primary);
 

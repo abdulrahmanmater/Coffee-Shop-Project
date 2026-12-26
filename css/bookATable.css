@@ -70,6 +70,12 @@ label.field-label {
   outline: none;
 }
 
+#bookingForm input:focus-visible,
+#bookingForm textarea:focus-visible {
+  outline: 2px solid var(--coffee-focus-ring);
+  outline-offset: 3px;
+}
+
 #bookingForm input[type="date"]::-webkit-calendar-picker-indicator {
   filter: invert(1);
 }
@@ -110,12 +116,12 @@ label.field-label {
 }
 
 #bookingForm .is-invalid {
-  border-color: #dc3545;
+  border-color: var(--coffee-error);
 }
 
 #bookingForm .validation-error {
   margin-top: 6px;
-  color: #dc3545;
+  color: var(--coffee-error);
   font-size: 0.75rem;
   line-height: 1.4;
 }
@@ -123,7 +129,7 @@ label.field-label {
 .booking-success-modal {
   background-color: var(--coffee-surface);
   color: var(--coffee-text);
-  border: 1px solid var(--coffee-border);
+  border: 1px solid var(--coffee-border-strong);
   border-radius: 0;
 }
 
@@ -137,7 +143,7 @@ label.field-label {
 
   margin: 0 auto 1.5rem;
 
-  color: var(--coffee-bg);
+  color: var(--coffee-on-primary);
   background-color: var(--coffee-primary);
 
   border-radius: 50%;
@@ -168,7 +174,7 @@ label.field-label {
   margin-top: 0 !important;
 
   background-color: var(--coffee-primary);
-  color: var(--coffee-bg);
+  color: var(--coffee-on-primary);
 
   border: 1px solid var(--coffee-primary);
 

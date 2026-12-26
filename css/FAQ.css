@@ -69,7 +69,11 @@
 
 .custom-accordion-btn:focus {
   box-shadow: none !important;
-  outline: none;
+}
+
+.custom-accordion-btn:focus-visible {
+  outline: 2px solid var(--coffee-focus-ring);
+  outline-offset: 3px;
 }
 
 .custom-accordion-body {

@@ -31,7 +31,7 @@
   height: 100%;
   overflow: hidden;
   background-color: var(--coffee-card);
-  border: 1px solid var(--coffee-border);
+  border: 1px solid var(--coffee-border-strong);
   border-radius: 4px;
   box-shadow: var(--coffee-shadow);
   transition:
@@ -134,7 +134,7 @@
   margin: 1.5rem 0;
   padding: 1.2rem;
   background-color: var(--coffee-surface);
-  border: 1px solid var(--coffee-border);
+  border: 1px solid var(--coffee-border-strong);
   border-radius: 4px;
 }
 
@@ -194,7 +194,7 @@
 }
 
 .btn-details:hover {
-  color: var(--coffee-bg);
+  color: var(--coffee-on-primary);
   background-color: var(--coffee-primary);
   border-color: var(--coffee-primary);
   transform: translateY(-1px);
@@ -203,7 +203,7 @@
 .map-wrapper {
   width: 100%;
   overflow: hidden;
-  border: 1px solid var(--coffee-border);
+  border: 1px solid var(--coffee-border-strong);
   border-radius: 4px;
 }
 

@@ -25,7 +25,7 @@
 .auth-card {
   background-color: var(--coffee-card);
 
-  border: 1px solid var(--coffee-border);
+  border: 1px solid var(--coffee-border-strong);
 
   border-radius: 12px;
 
@@ -99,7 +99,7 @@
 
   background-color: var(--coffee-surface);
 
-  border-color: var(--coffee-border);
+  border-color: var(--coffee-border-strong);
 
   color: var(--coffee-primary);
 }
@@ -109,7 +109,7 @@
 
   background-color: var(--coffee-surface);
 
-  border-color: var(--coffee-border);
+  border-color: var(--coffee-border-strong);
 
   color: var(--coffee-text);
 
@@ -133,7 +133,12 @@
 
   color: var(--coffee-text);
 
-  box-shadow: 0 0 0 0.2rem rgb(198 154 58 / 10%);
+  box-shadow: none;
+}
+
+.form-control:focus-visible {
+  outline: 2px solid var(--coffee-focus-ring);
+  outline-offset: 2px;
 }
 
 .input-group:focus-within .input-group-text {
@@ -153,7 +158,7 @@
 
   background-color: var(--coffee-surface);
 
-  border: 1px solid var(--coffee-border);
+  border: 1px solid var(--coffee-border-strong);
 
   border-left: 0;
 
@@ -173,19 +178,24 @@
 .invalid-feedback {
   margin-top: 0.4rem;
 
-  color: #d96c6c;
+  color: var(--coffee-error);
 
   font-size: 0.75rem;
 }
 
 .form-control.is-invalid {
-  border-color: #d96c6c;
+  border-color: var(--coffee-error);
 }
 
 .form-control.is-invalid:focus {
-  border-color: #d96c6c;
+  border-color: var(--coffee-error);
 
-  box-shadow: 0 0 0 0.2rem rgb(217 108 108 / 10%);
+  box-shadow: none;
+}
+
+.form-control.is-invalid:focus-visible {
+  outline: 2px solid var(--coffee-focus-ring-error);
+  outline-offset: 2px;
 }
 
 .auth-message {
@@ -199,7 +209,7 @@
 }
 
 .auth-message.error {
-  color: #d96c6c;
+  color: var(--coffee-error);
 }
 
 .auth-submit {
@@ -211,7 +221,7 @@
 
   background-color: var(--coffee-primary);
 
-  color: var(--coffee-bg);
+  color: var(--coffee-on-primary);
 
   font-size: 0.72rem;
   font-weight: 700;
@@ -233,7 +243,7 @@
 
   border-color: var(--coffee-primary-light);
 
-  color: var(--coffee-bg);
+  color: var(--coffee-on-primary);
 
   transform: translateY(-1px);
 

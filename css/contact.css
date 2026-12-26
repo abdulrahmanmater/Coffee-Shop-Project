@@ -208,7 +208,7 @@
 }
 
 .locations-page .details-button:hover {
-  color: var(--coffee-bg);
+  color: var(--coffee-on-primary);
 
   background-color: var(--coffee-primary);
 
